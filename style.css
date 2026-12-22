@@ -1,0 +1,523 @@
+/* ============================================
+   RESET & BASE
+   ============================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  min-height: 100%;
+}
+
+body {
+  background: linear-gradient(150deg, #3a0f2a 0%, #5c1a3d 45%, #7a2a52 100%);
+  font-family: 'Poppins', 'Quicksand', system-ui, sans-serif;
+  position: relative;
+  overflow-x: hidden;
+  color: #4a1a33;
+}
+
+/* ============================================
+   AMBIENT LAYER
+   ============================================ */
+.ambient-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.float-item {
+  position: fixed;
+  top: -10px;
+  color: rgba(255, 200, 225, 0.75);
+  user-select: none;
+  pointer-events: none;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh); }
+}
+
+.float-penguin {
+  position: fixed;
+  bottom: 0;
+  font-size: 1.6rem;
+  opacity: 0.2;
+  animation: floatUp 18s linear infinite;
+}
+
+@keyframes floatUp {
+  0%   { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(-120vh) rotate(18deg); }
+}
+
+/* ============================================
+   STAGE BASE
+   ============================================ */
+.stage {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.stage.hidden {
+  display: none;
+}
+
+/* ============================================
+   STAGE 1 : ENVELOPE (centered, full-screen feel)
+   ============================================ */
+.envelope-stage {
+  background:
+    radial-gradient(circle at 50% 40%, rgba(255, 180, 215, 0.18) 0%, transparent 60%),
+    linear-gradient(150deg, #3a0f2a 0%, #5c1a3d 45%, #7a2a52 100%);
+}
+
+.envelope-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6rem;
+  animation: stageFadeIn 0.7s ease both;
+}
+
+@keyframes stageFadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.envelope {
+  width: 340px;
+  height: 220px;
+  position: relative;
+  cursor: pointer;
+  perspective: 900px;
+  transition: transform 0.35s ease;
+  filter: drop-shadow(0 22px 30px rgba(0, 0, 0, 0.5));
+}
+
+.envelope:hover {
+  transform: translateY(-8px) scale(1.02);
+}
+
+.envelope:focus-visible {
+  outline: 3px dashed #ffd6e6;
+  outline-offset: 6px;
+  border-radius: 12px;
+}
+
+/* Back panel (slightly darker) */
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #f2a4c2 0%, #e88bb0 100%);
+  border-radius: 10px;
+  z-index: 1;
+  border: 2px solid #ff9ec4;
+}
+
+/* Flap */
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  border-left: 170px solid transparent;
+  border-right: 170px solid transparent;
+  border-top: 115px solid #f6a8c5;
+  transform-origin: top center;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 3;
+  border-radius: 4px 4px 0 0;
+  filter: drop-shadow(0 4px 6px rgba(120, 40, 70, 0.25));
+}
+
+.envelope:hover .envelope-flap {
+  transform: rotateX(14deg);
+}
+
+/* Body */
+.envelope-body {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #ffd6e6 0%, #ffb8d2 100%);
+  border-radius: 10px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  border: 2px solid #ff9ec4;
+  box-shadow: inset 0 -10px 24px rgba(200, 80, 130, 0.22);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.envelope-seal {
+  font-size: 3rem;
+  filter: drop-shadow(0 4px 5px rgba(120, 40, 70, 0.35));
+  animation: sealBob 2.4s infinite ease-in-out;
+}
+
+@keyframes sealBob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-4px) rotate(2deg); }
+}
+
+.envelope-to {
+  font-family: 'Caveat', cursive;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #8a1e4c;
+  letter-spacing: 0.5px;
+}
+
+.envelope-hint {
+  font-size: 0.78rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #b84a78;
+  opacity: 0.9;
+}
+
+.stage-caption {
+  color: #ffd0e2;
+  font-size: 1.05rem;
+  font-style: italic;
+  opacity: 0.9;
+  text-align: center;
+}
+
+/* ============================================
+   STAGE 2 : LETTER PAPER
+   Full-width sheet with comfortable margins
+   ============================================ */
+.letter-stage {
+  background:
+    radial-gradient(circle at 50% 30%, rgba(255, 200, 225, 0.25) 0%, transparent 55%),
+    linear-gradient(150deg, #3a0f2a 0%, #5c1a3d 45%, #7a2a52 100%);
+  padding: 2rem 1.5rem;
+  align-items: flex-start;
+}
+
+.letter-paper {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  background: #fff6fa;
+  border-radius: 16px;
+  padding: 2.4rem 2.4rem 2rem;
+  position: relative;
+  color: #4a1a33;
+  box-shadow:
+    0 30px 70px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 170, 210, 0.55);
+  background-image:
+    repeating-linear-gradient(
+      transparent 0 33px,
+      rgba(255, 160, 200, 0.18) 33px 34px
+    );
+  animation: paperUnfold 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: center top;
+}
+
+@keyframes paperUnfold {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.3) translateY(-40px);
+  }
+  60% {
+    opacity: 1;
+    transform: scaleY(1.02) translateY(0);
+  }
+  100% {
+    transform: scaleY(1) translateY(0);
+  }
+}
+
+/* Top strip */
+.paper-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  font-size: 1.3rem;
+  color: #b84a78;
+  margin-bottom: 0.7rem;
+}
+
+.paper-title {
+  font-family: 'Caveat', cursive;
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: #c2417a;
+  letter-spacing: 0.5px;
+}
+
+/* Name + subtitle */
+.letter-name {
+  font-family: 'Quicksand', 'Poppins', sans-serif;
+  font-size: 2.8rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-align: center;
+  color: #a3245e;
+  margin-bottom: 0.25rem;
+}
+
+.letter-sub {
+  text-align: center;
+  font-size: 1.05rem;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: #c95c8c;
+  margin-bottom: 1.6rem;
+}
+
+/* Body text */
+.letter-body {
+  text-align: left;
+  font-size: 1.1rem;
+  line-height: 1.95;
+  color: #4a1a33;
+}
+
+.letter-body p {
+  margin-bottom: 1rem;
+}
+
+.letter-lead {
+  font-weight: 600;
+  font-size: 1.18rem;
+  color: #8a1e4c;
+}
+
+.letter-sign {
+  text-align: right;
+  font-family: 'Caveat', cursive;
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: #a3245e;
+  margin-top: 0.4rem;
+}
+
+/* Penguin note */
+.penguin-note {
+  margin: 1.4rem 0 1rem;
+  padding: 0.85rem 1.2rem;
+  background: #ffe4ee;
+  border-radius: 16px;
+  border-left: 4px solid #ff9ec4;
+  font-size: 0.98rem;
+  font-style: italic;
+  color: #8a1e4c;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  line-height: 1.55;
+}
+
+.penguin-note span {
+  font-style: normal;
+  font-size: 1.2rem;
+}
+
+/* Buttons */
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+  margin: 1.2rem 0 0.7rem;
+}
+
+.btn {
+  background: #ffd6e6;
+  border: 1.5px solid #ff9ec4;
+  color: #8a1e4c;
+  padding: 0.8rem 1.6rem;
+  font-size: 1.02rem;
+  font-weight: 600;
+  font-family: inherit;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  box-shadow: 0 4px 12px rgba(200, 80, 130, 0.25);
+}
+
+.btn:hover {
+  background: #ffb8d2;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(200, 80, 130, 0.35);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Hidden extra note */
+.hidden-note {
+  display: none;
+  margin-top: 1.1rem;
+  padding: 1.1rem 1.3rem;
+  background: #fff0f6;
+  border-left: 5px solid #ff9ec4;
+  border-radius: 14px;
+  font-size: 1.02rem;
+  line-height: 1.85;
+  color: #5c1a3d;
+}
+
+.hidden-note.show {
+  display: block;
+  animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.note-sign {
+  font-family: 'Caveat', cursive;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #a3245e;
+}
+
+/* Seen note */
+.seen-note {
+  margin-top: 1.3rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+  color: #b84a78;
+  background: #ffe4ee;
+  border-radius: 30px;
+  padding: 0.55rem 1.15rem;
+  transition: all 0.4s ease;
+  width: 100%;
+  justify-content: center;
+}
+
+.seen-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ff7aa9;
+  box-shadow: 0 0 10px #ff7aa9;
+  animation: dotPulse 1.6s infinite;
+}
+
+@keyframes dotPulse {
+  0%, 100% { opacity: 0.5; transform: scale(0.9); }
+  50%      { opacity: 1;   transform: scale(1.15); }
+}
+
+.seen-note.seen {
+  background: #d9f5e4;
+  color: #2a7a4b;
+}
+
+.seen-note.seen .seen-dot {
+  background: #4bbf7a;
+  box-shadow: 0 0 12px #4bbf7a;
+  animation: none;
+}
+
+/* ============================================
+   FLOATING PARTICLES (JS)
+   ============================================ */
+.floating-particle {
+  position: fixed;
+  z-index: 999;
+  pointer-events: none;
+  user-select: none;
+  transition: transform 2.2s ease-out, opacity 2.2s ease-out;
+  will-change: transform, opacity;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 700px) {
+  .envelope {
+    width: 280px;
+    height: 185px;
+  }
+
+  .envelope-flap {
+    border-left-width: 140px;
+    border-right-width: 140px;
+    border-top-width: 95px;
+  }
+
+  .letter-paper {
+    padding: 1.8rem 1.3rem 1.5rem;
+    border-radius: 14px;
+  }
+
+  .letter-name {
+    font-size: 2.2rem;
+    letter-spacing: 2px;
+  }
+
+  .letter-sub {
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    margin-bottom: 1.2rem;
+  }
+
+  .letter-body {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .letter-sign {
+    font-size: 1.5rem;
+  }
+
+  .btn {
+    font-size: 0.92rem;
+    padding: 0.65rem 1.2rem;
+  }
+
+  .seen-note {
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .envelope {
+    width: 240px;
+    height: 160px;
+  }
+
+  .envelope-flap {
+    border-left-width: 120px;
+    border-right-width: 120px;
+    border-top-width: 82px;
+  }
+
+  .envelope-seal { font-size: 2.4rem; }
+  .envelope-to   { font-size: 1.5rem; }
+
+  .letter-paper { padding: 1.4rem 1rem 1.2rem; }
+  .letter-name  { font-size: 1.9rem; }
+  .letter-body  { font-size: 0.95rem; }
+}

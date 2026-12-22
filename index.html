@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Bhavika 🐧💗</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Poppins:ital,wght@0,300;0,400;0,600;1,400&family=Caveat:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Ambient floating items -->
+  <div class="ambient-layer" aria-hidden="true">
+    <span class="float-item" style="left: 6%;  animation-duration: 13s; font-size: 1.5rem;">💗</span>
+    <span class="float-item" style="left: 18%; animation-duration: 19s; font-size: 1.4rem; animation-delay: 2s;">🐧</span>
+    <span class="float-item" style="left: 34%; animation-duration: 15s; font-size: 1.3rem; animation-delay: 5s;">✨</span>
+    <span class="float-item" style="left: 52%; animation-duration: 21s; font-size: 1.4rem; animation-delay: 1s;">🐧</span>
+    <span class="float-item" style="left: 68%; animation-duration: 17s; font-size: 1.6rem; animation-delay: 7s;">💕</span>
+    <span class="float-item" style="left: 82%; animation-duration: 12s; font-size: 1.4rem; animation-delay: 3s;">🐧</span>
+    <span class="float-item" style="left: 94%; animation-duration: 20s; font-size: 1.3rem; animation-delay: 9s;">✨</span>
+
+    <span class="float-penguin" style="left: 10%; animation-duration: 26s;">🐧</span>
+    <span class="float-penguin" style="left: 78%; animation-duration: 31s; animation-delay: 5s;">🐧</span>
+    <span class="float-penguin" style="left: 46%; animation-duration: 23s; animation-delay: 10s;">🐧</span>
+  </div>
+
+  <!-- ============================================
+       STAGE 1 : FULL-SCREEN ENVELOPE
+       ============================================ -->
+  <section class="stage envelope-stage" id="envelopeStage">
+    <div class="envelope-scene">
+
+      <div class="envelope" id="envelope" role="button" tabindex="0"
+           aria-label="Open the birthday letter">
+        <div class="envelope-back"></div>
+        <div class="envelope-flap"></div>
+        <div class="envelope-body">
+          <div class="envelope-seal">🐧</div>
+          <p class="envelope-to">To Bhavika</p>
+          <p class="envelope-hint">tap to open</p>
+        </div>
+      </div>
+
+      <p class="stage-caption">A little something arrived for you 💌</p>
+    </div>
+  </section>
+
+  <!-- ============================================
+       STAGE 2 : FULL-SHEET LETTER PAPER
+       ============================================ -->
+  <main class="stage letter-stage hidden" id="letterStage" aria-hidden="true">
+
+    <article class="letter-paper" id="letterPaper">
+
+      <!-- Top decorative strip -->
+      <header class="paper-top">
+        <span>🐧</span>
+        <span class="paper-title">A Birthday Letter</span>
+        <span>🐧</span>
+      </header>
+
+      <!-- Greeting -->
+      <h1 class="letter-name">Bhavika</h1>
+      <p class="letter-sub">Happy Birthday 🎂</p>
+
+      <!-- Main message -->
+      <div class="letter-body">
+        <p class="letter-lead">Hey Bhavika,</p>
+        <p>
+          Just wanted to say — happy birthday! 🎉
+          I know I don't have a gift to hand over right now,
+          so I made this little something instead.
+        </p>
+        <p>
+          You probably already know by now… penguins are kind of your thing,
+          and honestly, they suit you — calm, cute, and a little unexpected.
+          So this page is a tiny nod to that.
+        </p>
+        <p>
+          No big speech, no dramatic lines. Just a small wish from my side —
+          I hope this day is good to you, and the year ahead is even better.
+          Keep smiling, keep being you.
+        </p>
+        <p class="letter-sign">— Vineel</p>
+      </div>
+
+      <!-- Penguin note -->
+      <div class="penguin-note">
+        <span>🐧</span>
+        Fun fact: penguins bring small pebbles as gifts.
+        I couldn't find one, so this letter will have to do.
+        <span>🐧</span>
+      </div>
+
+      <!-- Buttons -->
+      <div class="action-row">
+        <button class="btn" id="smileBtn" type="button">💗 Send a Smile</button>
+        <button class="btn" id="noteBtn" type="button">📩 One More Note</button>
+      </div>
+
+      <!-- Hidden extra note -->
+      <div class="hidden-note" id="hiddenNote">
+        <strong>🐧 A small note,</strong><br />
+        I wasn't sure how to say this without making it awkward,
+        so I'll keep it simple: I just wanted you to know that someone
+        noticed your birthday and thought of you. That's all.
+        No expectations, no pressure — just a genuine wish from my side.
+        <br /><br />
+        Hope this made you smile, even a little. 😊
+        <br /><br />
+        <span class="note-sign">— Vineel</span>
+      </div>
+
+      <!-- Seen acknowledgement -->
+      <p class="seen-note" id="seenNote">
+        <span class="seen-dot"></span>
+        <span class="seen-text">Waiting for you to open this…</span>
+      </p>
+
+    </article>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+</html>
